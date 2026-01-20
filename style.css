@@ -1,0 +1,116 @@
+/* 1. 폰트 및 기본 설정 */
+* {
+    border: none;
+    border-radius: 0; /* 콘솔 감성을 위해 둥근 모서리 제거 */
+    /* 영문은 Terminus, 한글은 둥근모 Neo */
+    font-family: "Terminus Nerd Font", "Neo둥근모", monospace;
+    font-size: 16px; /* 픽셀 폰트는 약간 커야 예쁩니다 */
+    font-weight: bold;
+    min-height: 0;
+}
+
+/* 2. 전체 바 (Bar) 배경 */
+window#waybar {
+    background-color: #000000; /* 완전 검정 */
+    color: #ffffff;
+}
+
+/* 3. 모듈 공통 디자인 (박스 형태) */
+/* 모든 모듈에 검은 배경 + 2px 두께의 테두리 적용 */
+#workspaces, #window, #taskbar button, 
+#clock, #disk, #memory, #cpu, #pulseaudio, #tray {
+    background-color: #000000;
+    color: #ffffff;
+    margin: 0;
+    padding: 0 6px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #649839;
+    background-color: #000000;
+}
+
+#workspaces button:hover {
+    background: #222222;
+    color: #ffffff;
+}
+
+/* 현재 활성화된 워크스페이스 (색상 반전 효과) */
+#workspaces button.active {
+    background-color: #000000;
+    color: #91DD53;
+}
+
+#workspaces button.occupied {
+    color: #ffffff;
+}
+
+/* 창 제목 (단순 텍스트) */
+window#waybar #window {
+    background-color: transparent;
+    border: none;
+    font-weight: normal;
+    color: #91DD53
+}
+
+/* --- [중앙] 태스크바: 라임(초록) 색상 --- */
+#taskbar button {
+    padding: 0 10px;
+    margin: 2px;
+    color: #ffffff
+}
+
+#taskbar button.active {
+    background-color: #ffffff; /* 배경 초록 */
+    color: #000000;            /* 아이콘 검정 */
+}
+
+#taskbar button:hover {
+    background-color: #222222;
+}
+
+/* --- [오른쪽] 시스템 정보: 알록달록 --- */
+
+/* 디스크: 파랑 */
+#disk {
+    color: #5555ff;
+}
+
+/* 메모리: 핑크/마젠타 */
+#memory {
+    color: #ff55ff;
+}
+
+/* CPU: 빨강 */
+#cpu {
+    color: #ff5555;
+}
+
+/* 오디오: 노랑 */
+#pulseaudio {
+    color: #ffff55;
+}
+
+/* 트레이: 회색 */
+#tray {
+    background-color: #ffffff;
+    margin-right: 10px; /* 시계랑 간격 */
+    padding: 0 8px;
+}
+
+/* 시계: 흰색 or 주황 */
+#clock {
+    color: #ffffff;
+    font-weight: 900;
+    margin-right: 6px;
+}
+
+/* 툴팁 (마우스 올렸을 때 나오는 설명창) */
+tooltip {
+    background: #000000;
+    border: 1px solid #ffffff;
+}
+tooltip label {
+    color: #ffffff;
+}

@@ -1,0 +1,81 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 36,
+    "spacing": 0,
+    
+    // [왼쪽] 워크스페이스 + 현재 켜진 창 제목 (밸런스 유지용)
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    
+    // [중앙] 실행 중인 프로그램 아이콘 (태스크바)
+    "modules-center": ["wlr/taskbar"],
+    
+    // [오른쪽] 시스템 정보 + 트레이 + 시계 (맨 끝)
+    "modules-right": ["disk", "memory", "cpu", "pulseaudio", "tray", "clock"],
+
+    // --- 모듈 상세 설정 ---
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "on-click": "activate",
+        "format": "{name}",
+        "persistent-workspaces": {
+            "1": [], "2": [], "3": [], "4": [], "5": []
+        }
+    },
+    
+    "hyprland/window": {
+        "max-length": 50, // 제목이 너무 길면 자름
+        "separate-outputs": true
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 18,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "ignore-list": ["Waybar"],
+        "app_ids-mapping": {
+            "firefox-developeredition": "firefox"
+        }
+    },
+
+    "clock": {
+        "format": " {0:%Y-%m-%d (%a)}    {0:%H:%M}   ", // 날짜 시간 전체 표시
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffead3'><b>{}</b></span>",
+                "days": "<span color='#ecc6d9'><b>{}</b></span>",
+                "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+                "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    "disk": {
+        "interval": 30,
+        "format": "{percentage_used}%   /",
+        "path": "/",
+        "tooltip": true,
+        "tooltip-format": "사용됨: {used} / 전체: {total}"
+    },
+
+    "cpu": { "interval": 2, "format": "{usage}%   /", "tooltip": false },
+    "memory": { "interval": 10, "format": "{percentage}%   /", "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G" },
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{volume}% {icon}  ",
+        "format-bluetooth": "{volume}% {icon}  /",
+        "format-muted": "Muted ",
+        "format-icons": { "default": ["", "", ""] },
+        "on-click": "pavucontrol"
+    },
+    "tray": { "icon-size": 18, "spacing": 10 }
+}
