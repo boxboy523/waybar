@@ -114,3 +114,41 @@ tooltip {
 tooltip label {
     color: #ffffff;
 }
+
+#bluetooth {
+    background-color: #000000;
+    color: #777777; /* 평소엔 얌전한 회색 */
+    padding: 0 6px;
+}
+
+/* 기기가 하나라도 연결되면 청록색으로 점등 */
+#bluetooth.connected {
+    color: #55ffff;
+}
+
+#battery {
+    background-color: #000000;
+    color: #55ff55; /* 배터리는 초록색 */
+    padding: 0 6px;
+}
+
+#battery.charging, #battery.plugged {
+    color: #ffffff; /* 충전 중엔 흰색 */
+}
+
+#battery.critical:not(.charging) {
+    background-color: #ff5555;
+    color: #000000;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: #000000;
+        color: #ff5555;
+    }
+}
